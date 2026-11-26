@@ -1,4 +1,3 @@
-
 const CHAVE_STORAGE = "contatos";
 const CAMPOS = ["nome", "email", "telefone", "anoNascimento"];
 
@@ -82,9 +81,7 @@ function tratarEnvio(evento) {
   const erros = validarContato(dados); 
 
 
-  const emailDuplicado = contatos.some(
-    (c) => c.email.toLowerCase() === dados.email.toLowerCase() && c.id !== campoId.value
-  );
+  const emailDuplicado = emailJaExiste(dados.email, contatos, campoId.value);
   if (emailDuplicado && !erros.email) {
     erros.email = "Já existe um contato com este e-mail.";
   }
